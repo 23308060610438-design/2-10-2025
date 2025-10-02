@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Facebook - Crear cuenta</title>
+  <style>
+    body {
+      background-color: #000000;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: rgb(255, 255, 255);
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    h1 {
+      color: #0077ff;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 20px;
+    }
+
+    p {
+      text-align: center;
+      color: #606770;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .gender {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+
+    .gender label {
+      flex: 1;
+      margin: 2px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #42b72a;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      color: #1877f2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    small {
+      font-size: 11px;
+      color: #606770;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>facebook</h1>
+    <h2>Crea una cuenta</h2>
+    <p>Es rápido y fácil.</p>
+
+    <form>
+      <input type="text" placeholder="Nombre" required />
+      <input type="text" placeholder="Apellido" required />
+
+      <label>Fecha de nacimiento</label>
+      <div style="display: flex; justify-content: space-between;">
+        <select id="dia" required style="width: 32%;"></select>
+        <select id="mes" required style="width: 32%;"></select>
+        <select id="anio" required style="width: 32%;"></select>
+      </div>
+
+      <label>Género</label>
+      <div class="gender">
+        <label><input type="radio" name="genero"> Mujer</label>
+        <label><input type="radio" name="genero"> Hombre</label>
+        <label><input type="radio" name="genero"> Personalizado</label>
+      </div>
+
+      <input type="email" placeholder="Número de celular o correo electrónico" required />
+      <input type="password" placeholder="Contraseña nueva" required />
+
+      <small>
+        Es posible que las personas que usan nuestro servicio hayan subido tu información de contacto a Facebook.
+        <a href="#">Más información.</a><br><br>
+        Al hacer clic en "Registrarte", aceptas nuestras <a href="#">Condiciones</a>, la <a href="#">Política de privacidad</a> y la <a href="#">Política de cookies</a>.
+      </small>
+
+      <button type="submit">Registrarte</button>
+
+      <a href="#">¿Ya tienes una cuenta?</a>
+    </form>
+  </div>
+
+  <script>
+    // Agregar días (1-31)
+    const dias = document.getElementById('dia');
+    for (let i = 1; i <= 31; i++) {
+      dias.innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    // Agregar meses en español
+    const meses = [
+      "ene", "feb", "mar", "abr", "may", "jun",
+      "jul", "ago", "sep", "oct", "nov", "dic"
+    ];
+    const mesSelect = document.getElementById('mes');
+    meses.forEach((mes, i) => {
+      mesSelect.innerHTML += `<option value="${i + 1}">${mes}</option>`;
+    });
+
+    // Agregar años (1905 - 2025)
+    const anios = document.getElementById('anio');
+    for (let y = 2025; y >= 1905; y--) {
+      anios.innerHTML += `<option value="${y}">${y}</option>`;
+    }
+  </script>
+</body>
+</html>
